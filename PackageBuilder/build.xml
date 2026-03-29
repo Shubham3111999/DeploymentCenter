@@ -1,0 +1,53 @@
+<project name="PackageBuilder" default="package" basedir=".">
+
+    <property name="build.dir" value="build"/>
+    <property name="dist.dir" value="dist"/>
+    <property name="src.dir" value="src"/>
+    <property name="resources.dir" value="resources"/>
+	
+	<property name="package.name" value="sample-app-1.0"/>
+	<property name="zip.file" value="${package.name}.zip"/>
+
+    <!-- clean -->
+    <target name="clean">
+        <delete dir="${dist.dir}" failonerror="false"/>
+        <delete dir="${build.dir}" failonerror="false"/>
+    	
+    	<delete file="${zip.file}" failonerror="false"/>
+    	<delete dir="${package.name}" failonerror="false"/>
+    </target>
+
+     <!-- COMPILE -->
+    <target name="compile">
+        <mkdir dir="${build.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${build.dir}"/>
+    </target>
+
+    <!-- JAR -->
+    <target name="jar" depends="compile">
+        <mkdir dir="${dist.dir}/lib"/>
+        <jar destfile="${dist.dir}/lib/app.jar" basedir="${build.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="com.example.app.MainApp"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <!-- COPY FILES -->
+    <target name="copy" depends="jar">
+        <copy todir="${dist.dir}/bin">
+            <fileset dir="${resources.dir}/bin"/>
+        </copy>
+
+        <copy todir="${dist.dir}/config">
+            <fileset dir="${resources.dir}/config"/>
+        </copy>
+
+        <copy file="version.txt" todir="${dist.dir}"/>
+    </target>
+
+    <target name ="package" depends="copy">
+        <zip destfile="sample-app-1.0.zip" basedir="${dist.dir}"/>
+    </target>
+
+</project>
