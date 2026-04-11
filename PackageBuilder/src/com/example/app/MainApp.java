@@ -5,8 +5,7 @@ package com.example.app;
 public class MainApp {
 	
 	public static void main(String[] args) throws InterruptedException {
-		System.out.println("Simple App Started as windows service......");
-		
+		System.out.println("Simple App Started as windows service.....");	
 		Thread.currentThread().join();
 	}
 }

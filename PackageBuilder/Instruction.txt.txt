@@ -1,0 +1,7 @@
+1. Run build.xml using command - ant build.xml 
+2. unzip package created "sample-app-1.0.zip" and go to bin folder
+3. Run below command one by one to start service
+	SampleApp.exe install
+	SampleApp.exe start
+	SampleApp.exe stop
+	SampleApp.exe uninstall
